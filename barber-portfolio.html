@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astonish Barber | Premium Grooming Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Work Sans', 'Helvetica Neue', sans-serif;
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --text-hero: clamp(3rem, 0.5rem + 7vw, 7rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+      --color-bg: #110f0c;
+      --color-surface: #171410;
+      --color-surface-2: #1d1914;
+      --color-surface-offset: #27211a;
+      --color-border: rgba(236, 219, 191, 0.14);
+      --color-divider: rgba(236, 219, 191, 0.1);
+      --color-text: #f2ede4;
+      --color-text-muted: #c1b29d;
+      --color-text-faint: #8f816f;
+      --color-text-inverse: #171410;
+      --color-primary: #c7a35b;
+      --color-primary-hover: #dfbb74;
+      --color-primary-active: #ab8740;
+      --color-primary-highlight: rgba(199,163,91,.15);
+      --color-danger: #ff7b7b;
+      --color-success: #8af0ae;
+    
+      --color-background: radial-gradient(circle at top right, rgba(199,163,91,.2), transparent 32%), radial-gradient(circle at left 30%, rgba(199,163,91,.12), transparent 28%), linear-gradient(180deg, rgba(0,0,0,.08), rgb(17 15 12));
+      --radius-sm: 0.375rem; --radius-md: 0.75rem; --radius-lg: 1rem; --radius-xl: 1.5rem; --radius-full: 9999px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.2);
+      --shadow-md: 0 16px 40px rgba(0,0,0,.35);
+      --shadow-lg: 0 24px 80px rgba(0,0,0,.5);
+      --content: 1160px;
+
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;text-size-adjust:none;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;scroll-padding-top:6rem}
+    body{min-height:100vh;min-height:100dvh;font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;background:var(--color-bg);color:var(--color-text)}
+    img,svg{display:block;max-width:100%}
+    a,button,input,textarea,select{transition:all var(--transition)}
+    button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
+    a{text-decoration:none;color:inherit}
+    :focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}
+    .container{width:min(calc(100% - 2rem), var(--content));margin-inline:auto}
+    .skip-link{position:absolute;left:1rem;top:-3rem;background:var(--color-primary);color:var(--color-text-inverse);padding:.75rem 1rem;border-radius:var(--radius-md);z-index:2000}
+    .skip-link:focus{top:1rem}
+    header{position:fixed;inset:0 0 auto 0;z-index:1000;background:linear-gradient(to bottom, rgba(0,0,0,.5), transparent)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;gap:1rem}
+    .brand{display:flex;align-items:center;gap:.875rem}
+    .logo-mark{width:2.75rem;height:2.75rem;border:1px solid var(--color-border);border-radius:var(--radius-full);display:grid;place-items:center;color:var(--color-primary);background:rgba(255,255,255,.02);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);flex:0 0 auto}
+    .logo-text{display:flex;flex-direction:column;line-height:1}
+    .logo-text strong{font-family:var(--font-display);font-size:1.1rem;letter-spacing:.12em}
+    .logo-text span{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.28em;color:var(--color-text-muted);margin-top:.25rem}
+    .nav-links{display:flex;align-items:center;gap:1.4rem;list-style:none}
+    .nav-links a{font-size:var(--text-sm);text-transform:uppercase;letter-spacing:.16em;color:var(--color-text-muted)}
+    .nav-links a:hover,.nav-links a.active{color:var(--color-primary)}
+    .nav-actions{display:flex;align-items:center;gap:.75rem}
+    .menu-toggle{width:2.75rem;height:2.75rem;border:1px solid var(--color-border);border-radius:var(--radius-full);display:grid;place-items:center;color:var(--color-text)}
+    .menu-toggle{display:none}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;min-height:44px;padding:.95rem 1.4rem;border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid transparent;cursor:pointer}
+    .btn-primary{background:var(--color-primary);color:var(--color-text-inverse)}
+    .btn-primary:hover{background:var(--color-primary-hover);transform:translateY(-1px)}
+    .btn-secondary{border-color:var(--color-border);background:rgba(255,255,255,.02)}
+    .btn-secondary:hover{border-color:var(--color-primary);color:var(--color-primary)}
+    .btn-danger{border-color:rgba(255,123,123,.28);background:rgba(255,123,123,.12);color:var(--color-danger)}
+    main section{padding:clamp(var(--space-16),8vw,var(--space-24)) 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.28em;color:var(--color-primary)}
+    .eyebrow::before{content:"";width:2.25rem;height:1px;background:currentColor;opacity:.8}
+    .section-head{display:grid;gap:var(--space-4);margin-bottom:var(--space-12)}
+    .section-head h2{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1.1}
+    .section-head p{max-width:58ch;color:var(--color-text-muted)}
+    .hero{
+    min-height:100vh;
+    min-height:100dvh;
+    display:grid;
+    align-items:end;
+    position:relative;
+    overflow:hidden;
+    padding-top:7rem;
+    isolation:isolate;
+}
+    .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top right, rgba(199,163,91,.16), transparent 32%), radial-gradient(circle at left 30%, rgba(199,163,91,.08), transparent 28%), linear-gradient(180deg, rgba(0,0,0,.05), rgb(16 15 12));}
+    .hero-video{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-4;
+}
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    z-index:-3;
+
+    background:
+      linear-gradient(
+        180deg,
+        rgba(0,0,0,.25),
+        rgba(0,0,0,.72)
+      );
+}
+
+.hero::before{
+    z-index:-2;
+}
+
+.hero-grid{
+    position:relative;
+    z-index:10;
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:var(--space-12);align-items:center;padding-bottom:var(--space-16)}
+    .hero-copy{display:grid;gap:var(--space-6)}
+    .hero-copy h1{font-family:var(--font-display);font-size:var(--text-hero);line-height:.96;max-width:10ch}
+    .hero-copy h1 span{color:var(--color-primary)}
+    .hero-copy p{color:var(--color-text-muted);max-width:58ch}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:1rem}
+    .hero-notes{display:flex;flex-wrap:wrap;gap:1rem;margin-top:var(--space-2);color:var(--color-text-muted);font-size:var(--text-sm)}
+    .hero-notes span{padding:.6rem .9rem;border:1px solid var(--color-border);border-radius:var(--radius-full);background:rgba(255,255,255,.02)}
+    .hero-panel{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));border:1px solid var(--color-border);border-radius:calc(var(--radius-xl) + .5rem);padding:var(--space-8);box-shadow:var(--shadow-lg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    .hero-card-top{display:flex;justify-content:space-between;gap:1rem;align-items:start;margin-bottom:var(--space-8)}
+    .hero-card-top h2{font-family:var(--font-display);font-size:var(--text-xl)}
+    .hero-card-top p{color:var(--color-text-muted);font-size:var(--text-sm)}
+    .price-list{display:grid;gap:1rem}
+    .price-item{display:grid;grid-template-columns:1fr auto;gap:.75rem;padding-bottom:1rem;border-bottom:1px solid var(--color-divider)}
+    .price-item:last-child{border-bottom:none;padding-bottom:0}
+    .price-item strong{font-size:var(--text-base)}
+    .price-item small{display:block;color:var(--color-text-muted);font-size:var(--text-sm)}
+    .price-item span{font-size:var(--text-lg);color:var(--color-primary);font-weight:600}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:var(--space-8)}
+    .stat{padding:1rem;border:1px solid var(--color-border);border-radius:var(--radius-lg);background:rgba(255,255,255,.02)}
+    .stat strong{font-family:var(--font-display);font-size:var(--text-xl);color:var(--color-primary)}
+    .stat span{display:block;color:var(--color-text-muted);font-size:var(--text-sm);margin-top:.25rem}
+    .services-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--space-10);align-items:start}
+    .services-intro{position:sticky;top:6.5rem;display:grid;gap:var(--space-5)}
+    .services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+    .card{background:linear-gradient(180deg,var(--color-surface),var(--color-surface-2));border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-8);box-shadow:var(--shadow-sm)}
+    .service-card{display:grid;gap:1rem;min-height:100%}
+    .service-icon{width:3.25rem;height:3.25rem;border-radius:var(--radius-full);display:grid;place-items:center;background:linear-gradient(160deg, rgba(199,163,91,.32), rgba(199,163,91,.08));color:var(--color-primary);border:1px solid rgba(199,163,91,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+    .service-icon svg{width:1.35rem;height:1.35rem;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+    .service-card h3{font-family:var(--font-display);font-size:var(--text-xl)}
+    .service-card p{color:var(--color-text-muted)}
+    .service-meta{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:.75rem;border-top:1px solid var(--color-divider);margin-top:auto}
+    .service-meta span:first-child{font-size:var(--text-sm);text-transform:uppercase;letter-spacing:.12em;color:var(--color-text-faint)}
+    .service-meta strong{font-size:var(--text-lg);color:var(--color-primary)}
+    .about-shell,.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-12);align-items:center}
+    .about-panel{display:grid;gap:var(--space-6);padding:var(--space-8);border:1px solid var(--color-border);border-radius:calc(var(--radius-xl) + .4rem);background:linear-gradient(160deg, rgba(199,163,91,.12), rgba(255,255,255,.01) 52%),linear-gradient(180deg,var(--color-surface),var(--color-surface-2));box-shadow:var(--shadow-md)}
+    .about-copy{display:grid;gap:var(--space-4)}
+    .about-copy h2{font-family:var(--font-display);font-size:var(--text-2xl)}
+    .about-copy p{color:var(--color-text-muted)}
+    .about-highlights{display:grid;gap:.8rem}
+    .about-pill{display:grid;gap:.2rem;padding:.85rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-lg);background:rgba(255,255,255,.02)}
+    .about-pill strong{font-family:var(--font-display);font-size:var(--text-lg)}
+    .about-pill span{font-size:var(--text-sm);color:var(--color-text-muted)}
+    .about-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .about-stats .stat{background:rgba(255,255,255,.02)}
+    .about-visual-wrap{position:relative}
+    .about-visual{position:relative;min-height:36rem;border-radius:calc(var(--radius-xl) + .7rem);overflow:hidden;border:1px solid var(--color-border);background:var(--color-surface);isolation:isolate;perspective:1400px;transform-style:preserve-3d;transition:transform .32s cubic-bezier(.16,1,.3,1)}
+    .about-visual::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(199,163,91,.26),rgba(0,0,0,.58));z-index:2;pointer-events:none}
+    .about-visual::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--glow-x, 78%) var(--glow-y, 18%), rgba(255,236,192,.34), rgba(255,236,192,0) 36%);opacity:var(--glow-alpha, .18);transition:opacity .3s ease;z-index:3;pointer-events:none}
+    .about-photo-main-wrap{position:absolute;inset:0;overflow:hidden;transform:translateZ(0);transition:transform .32s cubic-bezier(.16,1,.3,1)}
+    .about-photo-main-wrap::after{content:"";position:absolute;inset:0;background:rgba(199,163,91,.22);mix-blend-mode:multiply}
+    .about-photo-main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.03)}
+    .about-photo-inset{position:absolute;right:1rem;bottom:1rem;width:min(42%,13rem);aspect-ratio:4/5;border-radius:var(--radius-lg);border:2px solid rgba(255,255,255,.35);box-shadow:var(--shadow-md);z-index:4;overflow:hidden;transform:translateZ(40px);transition:transform .32s cubic-bezier(.16,1,.3,1)}
+    .about-photo-inset::after{content:"";position:absolute;inset:0;background:rgba(199,163,91,.25)}
+    .about-photo-inset img{width:100%;height:100%;object-fit:cover;display:block}
+    .about-visual-badge{position:absolute;left:1rem;bottom:1rem;z-index:5;padding:.45rem .8rem;border-radius:var(--radius-full);border:1px solid rgba(199,163,91,.6);background:rgba(0,0,0,.45);font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase;color:#f8f2e8;transform:translateZ(32px)}
+    .about-floating-card{position:absolute;left:-1.5rem;bottom:2rem;z-index:6;padding:1rem 1.1rem;border-radius:var(--radius-lg);border:1px solid var(--color-border);background:rgba(12,10,8,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:var(--shadow-md)}
+    .about-floating-card strong{display:block;font-family:var(--font-display);font-size:1.15rem;color:var(--color-primary)}
+    .about-floating-card span{display:block;font-size:var(--text-sm);color:var(--color-text-muted);margin-top:.2rem}
+    .team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+    .team-card{text-align:left;display:grid;gap:1rem}
+    .avatar{aspect-ratio:4/4.4;border-radius:var(--radius-xl);overflow:hidden;position:relative;border:1px solid var(--color-border)}
+    .avatar::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(199,163,91,.22), rgba(0,0,0,.42))}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .team-card h3{font-family:var(--font-display);font-size:var(--text-xl)}
+    .role{font-size:var(--text-sm);text-transform:uppercase;letter-spacing:.16em;color:var(--color-primary)}
+    .team-card p:last-child{color:var(--color-text-muted)}
+    .reviews-bleed{position:relative;overflow:hidden}
+    .reviews-bleed::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(199,163,91,.14), rgba(199,163,91,.03) 34%, rgba(0,0,0,.01));pointer-events:none}
+    .quote-wrap{position:relative;z-index:1;width:100%;max-width:none;padding-inline:1rem;display:grid;grid-template-columns:1fr;gap:1.25rem;align-items:start}
+    .testimonial{position:relative;padding:clamp(1.8rem,3vw,3rem);border-radius:calc(var(--radius-xl) + 1rem);border:1px solid var(--color-border);background:linear-gradient(155deg, rgba(199,163,91,.16), rgba(255,255,255,.01) 42%),linear-gradient(180deg,var(--color-surface),var(--color-surface-2));box-shadow:var(--shadow-lg);overflow:hidden}
+    .testimonial::after{content:"";position:absolute;width:13rem;height:13rem;right:-5rem;top:-5rem;border-radius:50%;background:radial-gradient(circle, rgba(199,163,91,.2), rgba(199,163,91,0));pointer-events:none}
+    .testimonial-top{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;flex-wrap:wrap}
+    .testimonial-top > div{flex:1 1 18rem}
+    .testimonial-top h3{font-family:var(--font-display);font-size:var(--text-xl)}
+    .testimonial-top p{color:var(--color-text-muted);font-size:var(--text-sm)}
+    .rating-pill{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .8rem;border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:var(--text-xs);letter-spacing:.09em;text-transform:uppercase;background:rgba(255,255,255,.03);color:var(--color-primary)}
+    .rating-pill strong{font-size:var(--text-sm);letter-spacing:0}
+    .testimonial-track{display:flex;transition:transform .45s ease;margin-top:var(--space-6);min-width:0}
+    .testimonial-slide{min-width:100%;display:grid;gap:var(--space-8);min-width:0}
+    .testimonial blockquote{font-family:var(--font-display);font-size:clamp(1.3rem,1.1rem + .95vw,2rem);line-height:1.45;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+    .author{display:flex;align-items:center;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+    .author-ident{display:flex;align-items:center;gap:1rem;min-width:0}
+    .author-badge{width:3rem;height:3rem;border-radius:var(--radius-full);display:grid;place-items:center;background:var(--color-primary);color:var(--color-text-inverse);font-weight:700}
+    .author-meta small{display:block;color:var(--color-text-muted);font-size:var(--text-sm)}
+    .client-tag{border:1px solid var(--color-border);padding:.35rem .65rem;border-radius:var(--radius-full);font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-muted);margin-left:auto}
+    .slider-controls{display:flex;gap:.65rem;align-items:center;margin-top:var(--space-6)}
+    .slider-arrow,.slider-dot{border:1px solid var(--color-border);background:rgba(255,255,255,.02)}
+    .slider-arrow{width:2.6rem;height:2.6rem;border-radius:var(--radius-full);display:grid;place-items:center;font-size:1.4rem}
+    .slider-arrow:hover{border-color:var(--color-primary);color:var(--color-primary)}
+    .slider-dot{width:.7rem;height:.7rem;border-radius:var(--radius-full);padding:0}
+    .slider-dot.active{background:var(--color-primary);border-color:var(--color-primary)}
+    .review-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .review-points .card{padding:var(--space-6);background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01))}
+    .review-points h3{font-family:var(--font-display);font-size:var(--text-lg)}
+    .review-points p{color:var(--color-text-muted);margin-top:.35rem}
+    .review-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+    .review-metrics span{padding:.9rem .8rem;border-radius:var(--radius-md);border:1px solid var(--color-border);font-size:var(--text-sm);text-align:center;color:var(--color-text-muted)}
+    .review-metrics strong{display:block;font-family:var(--font-display);font-size:1.2rem;color:var(--color-primary)}
+    .contact-grid{align-items:start;gap:var(--space-10)}
+    .contact-panel{display:grid;gap:var(--space-6); position:sticky; top: 6.5em;}
+    .contact-list{list-style:none;display:grid;gap:1rem}
+    .contact-list li{display:flex;gap:.9rem;align-items:flex-start;color:var(--color-text-muted)}
+    .contact-list svg{width:1.2rem;height:1.2rem;color:var(--color-primary);margin-top:.2rem;flex:0 0 auto}
+    .hours{display:grid;gap:.75rem;padding-top:var(--space-4);border-top:1px solid var(--color-divider)}
+    .hours-row{display:flex;justify-content:space-between;gap:1rem;color:var(--color-text-muted)}
+    .form-shell{position:relative;padding:1px;border-radius:calc(var(--radius-xl) + .7rem);background:linear-gradient(160deg, rgba(199,163,91,.55), rgba(199,163,91,.11) 44%, rgba(255,255,255,.02));box-shadow:var(--shadow-lg)}
+    .form-shell::before{content:"";position:absolute;inset:1rem;border-radius:calc(var(--radius-xl) + .25rem);background:radial-gradient(circle at top right, rgba(199,163,91,.17), transparent 58%);pointer-events:none}
+    .form-card{position:relative;display:grid;gap:1rem;padding:var(--space-8);border-radius:calc(var(--radius-xl) + .6rem);background:linear-gradient(180deg, #13100d, #1d1813 68%, #15120f);overflow:hidden}
+    .booking-highlight{display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:start;padding:1rem;border-radius:var(--radius-lg);border:1px solid var(--color-border);background:rgba(255,255,255,.02)}
+    .booking-badge{width:2.5rem;height:2.5rem;border-radius:var(--radius-full);display:grid;place-items:center;background:var(--color-primary-highlight);color:var(--color-primary);font-size:1.1rem}
+    .booking-highlight strong{display:block;font-family:var(--font-display);font-size:var(--text-lg)}
+    .booking-highlight p{color:var(--color-text-muted);font-size:var(--text-sm);margin-top:.15rem}
+    .booking-points{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
+    .booking-points span{padding:.3rem .65rem;border-radius:var(--radius-full);border:1px solid var(--color-border);font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-muted)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .field{display:grid;gap:.45rem}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:var(--text-sm);font-weight:600;color:var(--color-text)}
+    .field input,.field textarea,.field select{width:100%;min-height:44px;padding:.95rem 1rem;border-radius:var(--radius-md);border:1px solid var(--color-border);background:#1f1a15;color:var(--color-text);font:inherit;line-height:1.35;appearance:none;-webkit-appearance:none}
+    .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--color-primary);box-shadow:0 0 0 3px rgba(199,163,91,.14);outline:none}
+    .field select{padding-right:2.6rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23c7a35b' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:10px}
+    .field input[type="date"]::-webkit-date-and-time-value{text-align:left}
+    .field input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer;filter:invert(83%) sepia(13%) saturate(803%) hue-rotate(350deg) brightness(93%) contrast(86%)}
+    .field textarea{min-height:9rem;resize:vertical}
+    .field input::placeholder,.field textarea::placeholder{color:var(--color-text-faint)}
+    .booking-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;padding:.45rem;border-radius:var(--radius-lg);background:rgba(255,255,255,.01);border:1px solid var(--color-border);color:var(--color-text-muted)}
+    .booking-summary span{padding:.75rem;border-radius:calc(var(--radius-md) - 2px);background:var(--color-primary-highlight);font-size:var(--text-sm)}
+    .booking-summary strong{display:block;color:var(--color-primary);margin-top:.2rem;font-family:var(--font-display);font-size:var(--text-base)}
+    .message{display:none;padding:1rem;border-radius:var(--radius-lg);font-size:var(--text-sm);font-weight:600}
+    .message.show{display:block}
+    .success{background:rgba(70,180,110,.13);border:1px solid rgba(70,180,110,.35);color:var(--color-success)}
+    .error{background:rgba(255,112,112,.12);border:1px solid rgba(255,112,112,.35);color:var(--color-danger)}
+    .form-note{color:var(--color-text-muted);font-size:var(--text-sm)}
+    .dashboard{margin-top:var(--space-10)}
+    .dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+    .bookings-list{display:grid;gap:.75rem}
+    .booking-row{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:1rem;border:1px solid var(--color-border);border-radius:var(--radius-lg);background:linear-gradient(180deg,var(--color-surface),var(--color-surface-2))}
+    .booking-row small{display:block;color:var(--color-text-muted);margin-top:.15rem}
+    .map{height:340px;border-radius:var(--radius-xl);overflow:hidden;border:1px solid var(--color-border);box-shadow:var(--shadow-md);margin-top:var(--space-6)}
+    .map iframe{width:100%;height:100%;border:0;display:block}
+    footer{padding:var(--space-10) 0 var(--space-16);border-top:1px solid var(--color-divider)}
+    .footer-row{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}
+    .footer-row p,.footer-row a{font-size:var(--text-sm);color:var(--color-text-muted)}
+    .socials{display:flex;gap:.75rem}
+    .socials a{width:2.75rem;height:2.75rem;border:1px solid var(--color-border);border-radius:var(--radius-full);display:grid;place-items:center}
+    .socials a:hover{color:var(--color-primary);border-color:var(--color-primary)}
+    .mobile-panel{display:none}
+    @media (max-width: 960px){
+      .hero-grid,.services-wrap,.about-shell,.contact-grid{grid-template-columns:1fr}
+      .services-intro{position:static}
+      .services-grid,.team-grid{grid-template-columns:1fr 1fr}
+      .hero-copy h1{max-width:12ch}
+      .form-grid{grid-template-columns:1fr}
+      .booking-summary{grid-template-columns:1fr}
+      .review-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .about-visual-wrap{order:-1}
+      .about-visual{min-height:30rem}
+      .about-floating-card{left:1rem;bottom:1rem}
+      .contact-panel { position: static};
+      .review-points{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 760px){
+      header{background:rgba(17,15,12,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+      .menu-toggle{display:grid}
+      .nav-links,.nav-actions .btn{display:none}
+      .mobile-panel{display:grid;position:fixed;inset:5.25rem 1rem auto 1rem;padding:1rem;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);gap:.5rem;opacity:0;pointer-events:none;transform:translateY(-8px);transition:all var(--transition)}
+      .mobile-panel.open{opacity:1;pointer-events:auto;transform:translateY(0)}
+      .mobile-panel a{padding:.9rem 1rem;border-radius:var(--radius-md);font-size:var(--text-sm);text-transform:uppercase;letter-spacing:.14em;color:var(--color-text-muted)}
+      .mobile-panel a:hover{background:var(--color-primary-highlight);color:var(--color-primary)}
+      .stats,.about-stats{grid-template-columns:1fr 1fr}
+      .services-grid,.team-grid{grid-template-columns:1fr}
+      .about-visual{min-height:25rem}
+      .about-photo-inset{width:min(46%,10rem)}
+      .about-visual-badge{bottom:.7rem;left:.7rem}
+      .about-floating-card{position:static;margin-top:.75rem}
+      .hero-actions{flex-direction:column;align-items:stretch}
+      .testimonial{padding:var(--space-8)}
+      .testimonial blockquote{font-size:clamp(1.15rem,1.05rem + .7vw,1.45rem)}
+      .author{align-items:flex-start}
+      .client-tag{margin-left:0}
+      .booking-highlight{grid-template-columns:1fr}
+      .booking-points{gap:.35rem}
+      .review-points{grid-template-columns:1fr}
+      .review-metrics{grid-template-columns:1fr}
+      .footer-row{align-items:flex-start;flex-direction:column}
+      .booking-row{grid-template-columns:1fr}
+    }
+    @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="Astonish Barber home">
+        <span class="logo-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l12 12"/><path d="M14 4l4 4"/><path d="M6 14l4 4"/><circle cx="7" cy="17" r="2.2"/><circle cx="17" cy="7" r="2.2"/></svg></span>
+        <span class="logo-text"><strong>ASTONISH</strong><span>Barber Studio</span></span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#team">Barbers</a></li>
+          <li><a href="#contact">Book</a></li>
+          <li><a href="#location">Location</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary">Book now</a>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+    <div class="container mobile-panel" id="mobile-menu">
+      <a href="#services">Services</a><a href="#team">Barbers</a><a href="#contact">Book</a><a href="#location">Location</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top">
+      <video
+      class="hero-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata">
+
+      <source
+      src="https://madebydesignesia.com/themes/blaxcut/video/local-video-1.mp4"
+      type="video/mp4">
+
+  </video>
+
+  <div class="hero-overlay"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Established 2015</span>
+          <h1>The art of <span>precision</span> grooming.</h1>
+          <p>Astonish Barber blends classic barbershop ritual with modern finishing, giving every guest a sharper look, a calmer hour, and a service worth returning for.</p>
+          <div class="hero-actions"><a href="#contact" class="btn btn-primary">Book appointment</a><a href="#services" class="btn btn-secondary">View services</a></div>
+          <div class="hero-notes"><span>Walk-ins welcome</span><span>Hot towel service</span><span>Premium beard care</span></div>
+        </div>
+        <aside class="hero-panel" aria-label="Featured services and highlights">
+          <div class="hero-card-top"><div><p>Today's favourites</p><h2>Signature menu</h2></div><span class="eyebrow" style="margin:0">Premium</span></div>
+          <div class="price-list">
+            <div class="price-item"><div><strong>Classic haircut</strong><small>Consultation, precision cut, styling finish</small></div><span>$45</span></div>
+            <div class="price-item"><div><strong>Beard sculpting</strong><small>Shape, detail, line cleanup, conditioning</small></div><span>$35</span></div>
+            <div class="price-item"><div><strong>Hot towel shave</strong><small>Razor finish with warm towel ritual</small></div><span>$55</span></div>
+          </div>
+          <div class="stats"><div class="stat"><strong>15K+</strong><span>Appointments served</span></div><div class="stat"><strong>5</strong><span>Specialist barbers</span></div><div class="stat"><strong>4.9</strong><span>Average rating</span></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container services-wrap">
+        <div class="services-intro">
+          <span class="eyebrow">What we offer</span>
+          <div class="section-head" style="margin-bottom:0"><h2>Services designed around craft, comfort, and consistency.</h2><p>Choose transparent pricing, your preferred barber, and a time that works for you. Every booking is saved locally and emailed to Jagdeep instantly.</p></div>
+          <a href="#contact" class="btn btn-primary" style="width:max-content">Reserve your chair</a>
+        </div>
+        <div class="services-grid">
+          <article class="card service-card"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="17.5" r="2.2"/><circle cx="17.5" cy="6.5" r="2.2"/><path d="M8 16l8-8"/><path d="M13 4l7 7"/><path d="M4 13l7 7"/></svg></div><h3>Classic Haircut</h3><p>Traditional structure refined with modern precision, finished with product styling and grooming advice.</p><div class="service-meta"><span>45 minutes</span><strong>$45</strong></div></article>
+          <article class="card service-card"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14c1.1-1.9 2.8-2.8 4.8-2.8 1.6 0 2.6.6 3.2 1.3.6-.7 1.6-1.3 3.2-1.3 2 0 3.7.9 4.8 2.8"/><path d="M5 14c.4 2.8 2.6 4.8 5.2 4.8h3.6c2.6 0 4.8-2 5.2-4.8"/><path d="M9.5 11V8.8"/><path d="M14.5 11V8.8"/></svg></div><h3>Beard Sculpting</h3><p>Shape definition, cheek line detailing, neckline cleanup, and hydration for a sharper finish.</p><div class="service-meta"><span>30 minutes</span><strong>$35</strong></div></article>
+          <article class="card service-card"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M7 8v5.2c0 2.8 2.3 5 5 5s5-2.2 5-5V8"/><path d="M9 8V5.8a3 3 0 0 1 6 0V8"/><path d="M10.5 14h3"/></svg></div><h3>Hot Towel Shave</h3><p>A straight-razor shave with hot towels and premium aftercare for the classic barbershop experience.</p><div class="service-meta"><span>50 minutes</span><strong>$55</strong></div></article>
+          <article class="card service-card"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.3 3.6 4.2 1-2.8 3.2.3 4.4L12 13.8 8 15.2l.3-4.4L5.5 7.6l4.2-1z"/><path d="M8.2 18.2h7.6"/><path d="M9.2 21h5.6"/></svg></div><h3>The Full Experience</h3><p>Haircut, beard trim, hot towel treatment, and scalp reset for guests who want the complete ritual.</p><div class="service-meta"><span>75 minutes</span><strong>$95</strong></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">The artists</span><h2>Meet the barbers behind the chair.</h2><p>Each barber brings a different strength, from classic scissor work to modern fades and beard design.</p></div>
+        <div class="team-grid">
+          <article class="team-card card"><div class="avatar"><img src="https://madebydesignesia.com/themes/blaxcut/images/team/3.jpg" alt="Portrait of James Mitchell, master barber"></div><div class="role">Master barber & founder</div><h3>James Mitchell</h3><p>Known for traditional cuts, clean taper work, and an eye for detail that keeps loyal clients returning.</p></article>
+          <article class="team-card card"><div class="avatar"><img src="https://madebydesignesia.com/themes/blaxcut/images/team/4.jpg" alt="Portrait of Marcus Rodriguez, senior stylist"></div><div class="role">Senior stylist</div><h3>Marcus Rodriguez</h3><p>Specializes in tailored modern styling, beard symmetry, and polished finishing suited for everyday wear.</p></article>
+          <article class="team-card card"><div class="avatar"><img src="https://madebydesignesia.com/themes/blaxcut/images/team/2.jpg" alt="Portrait of David Kim, fade specialist"></div><div class="role">Fade specialist</div><h3>David Kim</h3><p>Focused on sharp skin fades, textured crops, and seamless blends with strong consultation skills.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="contact-panel">
+          <div class="section-head" style="margin-bottom:0"><span class="eyebrow">Book online</span><h2>Reserve your next appointment.</h2><p>Walk-ins are welcome, but appointments help secure your preferred barber and time. Every confirmed booking sends an email notification to jagdeep.bhangu1993@gmail.com.</p></div>
+          <ul class="contact-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>123 Main Street<br>Brampton, ON</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.15 12.8 19.86 19.86 0 0 1 2.08 4.17 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.62a2 2 0 0 1-.45 2.11L8 9.91a16 16 0 0 0 6.09 6.09l1.46-1.26a2 2 0 0 1 2.11-.45c.84.31 1.72.53 2.62.65A2 2 0 0 1 22 16.92z"/></svg><span>+1 905-781-8056</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M4 7l8 6 8-6"/></svg><span>info@astonishbarber.com</span></li>
+          </ul>
+          <div class="hours"><div class="hours-row"><span>Monday – Saturday</span><span>10:00 AM – 8:00 PM</span></div><div class="hours-row"><span>Sunday</span><span>Closed</span></div></div>
+        </div>
+
+        <div class="form-shell">
+          <form class="form-card" id="bookingForm">
+            <div class="booking-highlight">
+              <span class="booking-badge">✦</span>
+              <div>
+                <strong>Premium chair reservation</strong>
+                <p>Pick your service, lock your slot, and send details instantly to Jagdeep’s email.</p>
+                <div class="booking-points"><span>Real-time summary</span><span>Instant email alert</span><span>No double-booking</span></div>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" placeholder="Your name" required></div>
+              <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="+1 905 000 0000" required></div>
+              <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+              <div class="field"><label for="barber">Preferred barber</label><select id="barber" name="barber" required><option>Any Available Barber</option><option>James Mitchell</option><option>Marcus Rodriguez</option><option>David Kim</option></select></div>
+              <div class="field"><label for="service">Service</label><select id="service" name="service" required><option value="Classic Haircut" data-price="45" data-duration="45">Classic Haircut — $45</option><option value="Beard Sculpting" data-price="35" data-duration="30">Beard Sculpting — $35</option><option value="Hot Towel Shave" data-price="55" data-duration="50">Hot Towel Shave — $55</option><option value="The Full Experience" data-price="95" data-duration="75">The Full Experience — $95</option></select></div>
+              <div class="field"><label for="date">Date</label><input id="date" name="date" type="date" required></div>
+              <div class="field"><label for="time">Time</label><select id="time" name="time" required><option value="">Select a time</option><option>10:00 AM</option><option>10:30 AM</option><option>11:00 AM</option><option>11:30 AM</option><option>12:00 PM</option><option>12:30 PM</option><option>1:00 PM</option><option>1:30 PM</option><option>2:00 PM</option><option>2:30 PM</option><option>3:00 PM</option><option>3:30 PM</option><option>4:00 PM</option><option>4:30 PM</option><option>5:00 PM</option><option>5:30 PM</option><option>6:00 PM</option><option>6:30 PM</option><option>7:00 PM</option></select></div>
+              <div class="field full"><label for="notes">Notes</label><textarea id="notes" name="notes" placeholder="Preferred style, reference details, or special requests"></textarea></div>
+            </div>
+            <div class="booking-summary"><span>Selected<strong id="summaryService">Classic Haircut</strong></span><span>Duration<strong id="summaryDuration">45 min</strong></span><span>Total<strong id="summaryPrice">$45</strong></span></div>
+            <div class="message success" id="successMessage"></div><div class="message error" id="errorMessage"></div>
+            <button type="submit" class="btn btn-primary">Confirm booking</button>
+            <p class="form-note">A booking confirmation email will be sent to jagdeep.bhangu1993@gmail.com when this form is submitted.</p>
+          </form>
+        </div>
+      </div>
+
+      <div class="container dashboard card">
+        <div class="dashboard-head"><div><span class="eyebrow">Appointments</span><h2 style="font-family:var(--font-display);font-size:var(--text-xl);margin-top:.35rem">Booking dashboard</h2><p class="form-note">Saved appointments on this device.</p></div><button class="btn btn-danger" id="clearBookings">Clear all</button></div>
+        <div class="bookings-list" id="bookingsList"></div>
+      </div>
+    </section>
+
+    <section id="location">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Find us</span><h2>Real map in the footer area.</h2><p>Open the map for directions to the Brampton location.</p></div>
+        <div class="map" aria-label="Google map location"><iframe title="Astonish Barber Map" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=123%20Main%20Street%2C%20Brampton%2C%20ON&output=embed"></iframe></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div class="brand"><span class="logo-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l12 12"/><path d="M14 4l4 4"/><path d="M6 14l4 4"/><circle cx="7" cy="17" r="2.2"/><circle cx="17" cy="7" r="2.2"/></svg></span><span class="logo-text"><strong>ASTONISH</strong><span>Barber Studio</span></span></div>
+      <p>© 2026 Astonish Barber. Premium grooming website concept with working booking functionality.</p>
+      <div class="socials"><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></a><a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 8h-2a2 2 0 0 0-2 2v3H9v3h2v5h3v-5h2.2l.8-3H14v-2c0-.6.4-1 1-1h2V8z"/></svg></a></div>
+    </div>
+  </footer>
+  <iframe name="bookingEmailFrame" title="Booking email delivery" style="display:none" aria-hidden="true"></iframe>
+
+  <script>
+    (function(){
+      const $ = selector => document.querySelector(selector);
+      const $$ = selector => [...document.querySelectorAll(selector)];
+      const menuToggle = $('.menu-toggle');
+      const mobilePanel = $('#mobile-menu');
+      if (menuToggle && mobilePanel) {
+        menuToggle.addEventListener('click', () => {
+          const open = mobilePanel.classList.toggle('open');
+          menuToggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      function scrollToSection(targetId){
+        const section = document.querySelector(targetId);
+        if (!section) return;
+        const top = section.getBoundingClientRect().top + window.scrollY - 82;
+        window.scrollTo({ top, behavior:'smooth' });
+      }
+      $$('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
+        const targetId = link.getAttribute('href');
+        if (targetId.length > 1) {
+          event.preventDefault();
+          scrollToSection(targetId);
+          history.pushState(null, '', targetId);
+          mobilePanel.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
+      }));
+
+      const sections = $$('main section[id]');
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            $$('.nav-links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+          }
+        });
+      }, { rootMargin: '-35% 0px -45% 0px', threshold: 0.01 });
+      sections.forEach(section => observer.observe(section));
+
+      const bookingForm = $('#bookingForm');
+      const serviceSelect = $('#service');
+      const dateInput = $('#date');
+      const summaryService = $('#summaryService');
+      const summaryDuration = $('#summaryDuration');
+      const summaryPrice = $('#summaryPrice');
+      const successMessage = $('#successMessage');
+      const errorMessage = $('#errorMessage');
+      const bookingsList = $('#bookingsList');
+      dateInput.min = new Date().toISOString().split('T')[0];
+
+      function getBookings(){ return JSON.parse(localStorage.getItem('astonishBookings') || '[]'); }
+      function saveBookings(bookings){ localStorage.setItem('astonishBookings', JSON.stringify(bookings)); }
+      function updateSummary(){
+        const option = serviceSelect.options[serviceSelect.selectedIndex];
+        summaryService.textContent = option.value;
+        summaryDuration.textContent = `${option.dataset.duration} min`;
+        summaryPrice.textContent = `$${option.dataset.price}`;
+      }
+      function sendBookingEmail(booking){
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = 'https://formsubmit.co/jagdeep.bhangu1993@gmail.com';
+        form.target = 'bookingEmailFrame';
+        form.style.display = 'none';
+
+        const fields = {
+          _subject: `New Barber Booking - ${booking.service} on ${booking.date}`,
+          _template: 'table',
+          _captcha: 'false',
+          _replyto: booking.email,
+          'Customer Name': booking.name,
+          Phone: booking.phone,
+          'Customer Email': booking.email,
+          Service: booking.service,
+          Barber: booking.barber,
+          Date: booking.date,
+          Time: booking.time,
+          Duration: `${booking.duration} minutes`,
+          Total: `$${booking.price}`,
+          Notes: booking.notes || 'None',
+          'Booking ID': booking.id
+        };
+
+        Object.entries(fields).forEach(([name, value]) => {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = name;
+          input.value = value;
+          form.appendChild(input);
+        });
+
+        document.body.appendChild(form);
+        form.submit();
+        form.remove();
+      }
+      function renderBookings(){
+        const bookings = getBookings();
+        bookingsList.innerHTML = '';
+        if (!bookings.length) { bookingsList.innerHTML = '<p class="form-note">No bookings yet. Confirm an appointment above to see it here.</p>'; return; }
+        bookings.sort((a,b) => (a.date + a.time).localeCompare(b.date + b.time)).forEach((booking, index) => {
+          const row = document.createElement('div');
+          row.className = 'booking-row';
+          row.innerHTML = `<div><strong>${booking.service}</strong><small>${booking.name} · ${booking.phone} · ${booking.email}</small><small>${booking.date} at ${booking.time} · ${booking.barber} · $${booking.price}</small>${booking.notes ? `<small>Note: ${booking.notes}</small>` : ''}</div><button class="btn btn-danger" data-index="${index}">Cancel</button>`;
+          bookingsList.appendChild(row);
+        });
+        $$('.booking-row button').forEach(btn => btn.addEventListener('click', () => {
+          const updated = getBookings();
+          updated.splice(Number(btn.dataset.index), 1);
+          saveBookings(updated);
+          renderBookings();
+        }));
+      }
+      serviceSelect.addEventListener('change', updateSummary);
+      bookingForm.addEventListener('submit', event => {
+        event.preventDefault();
+        successMessage.classList.remove('show');
+        errorMessage.classList.remove('show');
+        const selectedDate = new Date(dateInput.value + 'T00:00:00');
+        if (selectedDate.getDay() === 0) { errorMessage.textContent = 'Sorry, we are closed on Sundays. Please choose Monday to Saturday.'; errorMessage.classList.add('show'); return; }
+        const option = serviceSelect.options[serviceSelect.selectedIndex];
+        const booking = {
+          id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+          name: $('#name').value.trim(), phone: $('#phone').value.trim(), email: $('#email').value.trim(),
+          service: serviceSelect.value, barber: $('#barber').value, date: dateInput.value, time: $('#time').value,
+          notes: $('#notes').value.trim(), price: option.dataset.price, duration: option.dataset.duration, createdAt: new Date().toISOString()
+        };
+        const bookings = getBookings();
+        const alreadyBooked = bookings.some(item => item.date === booking.date && item.time === booking.time && (item.barber === booking.barber || booking.barber === 'Any Available Barber'));
+        if (alreadyBooked) { errorMessage.textContent = 'This time slot is already booked. Please choose another barber or time.'; errorMessage.classList.add('show'); return; }
+        const submitButton = bookingForm.querySelector('button[type="submit"]');
+        const previousLabel = submitButton.textContent;
+        submitButton.disabled = true;
+        submitButton.textContent = 'Confirming...';
+        try {
+          sendBookingEmail(booking);
+        } catch (err) {
+          const emailSubject = encodeURIComponent(`New Barber Booking - ${booking.service} on ${booking.date}`);
+          const emailBody = encodeURIComponent(`Customer: ${booking.name}
+Phone: ${booking.phone}
+Email: ${booking.email}
+Service: ${booking.service}
+Barber: ${booking.barber}
+Date: ${booking.date}
+Time: ${booking.time}
+Duration: ${booking.duration} minutes
+Total: $${booking.price}
+Notes: ${booking.notes || 'None'}
+Booking ID: ${booking.id}`);
+          window.location.href = `mailto:jagdeep.bhangu1993@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+        }
+        submitButton.disabled = false;
+        submitButton.textContent = previousLabel;
+        bookings.push(booking);
+        saveBookings(bookings);
+        successMessage.innerHTML = `Booking confirmed!<br>${booking.name}, your ${booking.service} with ${booking.barber} is booked for ${booking.date} at ${booking.time}. Total: $${booking.price}.<br><br>Booking details were sent to jagdeep.bhangu1993@gmail.com.`;
+        successMessage.classList.add('show');
+        bookingForm.reset();
+        updateSummary();
+        renderBookings();
+      });
+      $('#clearBookings').addEventListener('click', () => { if (confirm('Clear all saved bookings?')) { saveBookings([]); renderBookings(); } });
+      updateSummary();
+      renderBookings();
+    })();
+  </script>
+</body>
+</html>
